@@ -1,0 +1,55 @@
+@if (notFound()) {
+  <p class="py-20 text-center">Category not found</p>
+} @else if (category()) {
+  <section>
+     
+    <div class="bg-green-500 py-10 text-white">
+      <div class="container px-4">
+        <nav class="mb-4 text-sm">
+          <a routerLink="/">Home</a> /
+          <a routerLink="/categories">Categories</a> /
+          <span>{{ category().name }}</span>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <img
+            [src]="category().image"
+            [alt]="category().name"
+            class="size-16 rounded-lg bg-white object-cover"
+          />
+          <div>
+            <h1 class="text-3xl font-bold">{{ category().name }}</h1>
+            <p>Choose a subcategory to browse products</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- subcategories -->
+    <div class="container my-8 px-4">
+      <a routerLink="/categories" class="text-gray-600">
+        <i class="fa-solid fa-arrow-left"></i> Back to Categories
+      </a>
+
+      <h2 class="mt-4 font-semibold">
+        {{ subCategories().length }} Subcategories in {{ category().name }}
+      </h2>
+
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        @for (sub of subCategories(); track sub._id) {
+          <a
+            routerLink="/products"
+            [queryParams]="{ subcategory: sub._id }"
+            class="rounded-lg border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md"
+          >
+            <i class="fa-solid fa-folder text-gray-400"></i>
+            <h3 class="mt-2 text-lg font-medium">{{ sub.name }}</h3>
+            <span class="text-sm text-green-600">
+              Browse Products <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+}

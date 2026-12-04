@@ -1,0 +1,31 @@
+<section>
+  <div class="container my-10 px-4">
+    <a
+      routerLink="/brands"
+      class="text-green-600 font-medium hover:underline flex items-center gap-2 mb-6"
+    >
+      <i class="fa-solid fa-arrow-left-long"></i> Back to Brands
+    </a>
+
+    <div class="flex items-center gap-4 mb-8">
+      @if (brandDetails()?.image) {
+        <img
+          [src]="brandDetails()?.image"
+          [alt]="brandDetails()?.name"
+          class="h-20 w-32 object-contain"
+        />
+      }
+      <h1 class="text-3xl font-bold text-gray-900">{{ brandDetails()?.name }}</h1>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      @for (product of brandProducts(); track product._id) {
+        <app-card [product]="product"></app-card>
+      } @empty {
+        <p class="col-span-full text-center text-gray-500 py-10">
+          No products for this brand yet
+        </p>
+      }
+    </div>
+  </div>
+</section>
